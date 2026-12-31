@@ -130,3 +130,34 @@ REFERENCE.md §14.
 
 The original firmware was proprietary to Telesensory Systems and Speech Plus, both long defunct; `src/data/` holds
 data extracted from it. The board memory map comes from MAME's `tsispch.cpp` driver by Jonathan Gevaryahu.
+
+## Sona Linux and NixOS
+
+Prose 2000 speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit PCs) through Speech Dispatcher, so Linda, Orca and Fenrir can use it.
+
+1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/prose2000_reborn/releases), download `prose2000-speechd-1.0.0-x86_64-linux.nix-closure.xz` and `prose2000-speechd-1.0.0-x86_64-linux.store-path.txt`.
+2. In a terminal, in the folder with both files:
+
+   ```sh
+   xz -dc prose2000-speechd-1.0.0-x86_64-linux.nix-closure.xz | sudo nix-store --import
+   nix profile add $(cat prose2000-speechd-1.0.0-x86_64-linux.store-path.txt)
+   prose2000-voice-setup
+   ```
+
+   Instead of the last command you can use the new menu entry, "Set up the Prose 2000 voice".
+
+3. Choose the voice in Sona Manager, Speech, or try it: `spd-say -o prose2000 hello`
+
+`prose2000-voice-setup --remove` takes the voice out again.
+
+Fenrir, the screen reader of the text consoles, runs as root and has a Speech Dispatcher of its own. `prose2000-voice-setup --console` adds the voice there too; it asks for your password. On NixOS, [nixos-module.nix](nixos-module.nix) adds the voice for everybody on the computer.
+
+Rate, pitch, volume, voice and language are set in the screen reader. The engine's own settings have a command, and a change is heard in the next words spoken:
+
+```sh
+prose2000-settings                 # lists them, and what they are now
+prose2000-settings EndPause 100   # changes one
+prose2000-settings --help          # says the rest
+```
+
+To build it yourself instead, in this folder: `nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./package.nix { }'`
