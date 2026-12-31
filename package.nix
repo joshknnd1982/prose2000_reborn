@@ -47,11 +47,14 @@ stdenv.mkDerivation {
     for f in say voice-setup; do
       substitute linux/$f.sh $out/bin/prose2000-$f \
         --subst-var-by shell ${stdenv.shell} --subst-var out \
-        --subst-var-by coreutils ${coreutils} --subst-var-by pipewire ${pipewire} \
+        --subst-var-by coreutils ${coreutils} \
         --subst-var-by module prose2000 --subst-var-by command prose2000 \
         --subst-var-by title "Prose 2000"
       chmod 755 $out/bin/prose2000-$f
     done
+    mkdir -p $out/share/applications
+    substitute linux/voice-setup.desktop $out/share/applications/prose2000-voice-setup.desktop \
+      --subst-var-by command prose2000 --subst-var-by title "Prose 2000"
     runHook postInstall
   '';
 
