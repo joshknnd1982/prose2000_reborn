@@ -150,4 +150,14 @@ Prose 2000 speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit P
 
 `prose2000-voice-setup --remove` takes the voice out again.
 
+Fenrir, the screen reader of the text consoles, runs as root and has a Speech Dispatcher of its own. `prose2000-voice-setup --console` adds the voice there too; it asks for your password. On NixOS, [nixos-module.nix](nixos-module.nix) adds the voice for everybody on the computer.
+
+Rate, pitch, volume, voice and language are set in the screen reader. The engine's own settings have a command, and a change is heard in the next words spoken:
+
+```sh
+prose2000-settings                 # lists them, and what they are now
+prose2000-settings EndPause 100   # changes one
+prose2000-settings --help          # says the rest
+```
+
 To build it yourself instead, in this folder: `nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./package.nix { }'`
