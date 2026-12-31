@@ -12,7 +12,8 @@ const int sdm_charset = SDM_ASCII;
 const int sdm_max_chunk = 400;
 const int sdm_gap_ms = 0;
 const int sdm_cut_at_marks = 1;
-const char *const sdm_names = "";
+const char *const sdm_names = "*_~^|\\`";
+const int sdm_has_pitch = 1;
 static prose_h h34, h11;
 
 const SdmVoice *sdm_voices(int *n)
